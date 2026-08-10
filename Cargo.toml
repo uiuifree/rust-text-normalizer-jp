@@ -1,0 +1,24 @@
+[package]
+name = "text-normalizer-jp"
+version = "0.1.0"
+edition = "2021"
+authors = ["uiuifree"]
+description = "Japanese text normalization: width, kana, spaces, symbols, kanji numerals, neologdn-compatible preset. Zero dependencies, no regex, no panics. Preprocessing for Lindera / Vibrato / sudachi.rs."
+license = "MIT"
+repository = "https://github.com/uiuifree/text-normalizer-jp"
+homepage = "https://github.com/uiuifree/text-normalizer-jp"
+documentation = "https://docs.rs/text-normalizer-jp"
+readme = "README.md"
+keywords = ["japanese", "normalization", "neologdn", "nlp", "zenkaku"]
+categories = ["text-processing", "localization"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = []
+html = []
+mask = []
+
+[dependencies]

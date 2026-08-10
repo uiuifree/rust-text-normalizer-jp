@@ -1,0 +1,29 @@
+# text-normalizer-jp
+
+> Rust library for Japanese text normalization: full-/half-width conversion (zenkaku/hankaku), half-width kana composition (ｶﾞ→ガ), space and newline cleanup, context-aware hyphen unification, place-value kanji-numeral conversion (二十三→23), and a neologdn-compatible preset. Zero dependencies, no regex, no panic paths. Designed as the pre-tokenizer cleaning stage in front of Lindera / Vibrato / sudachi.rs.
+
+Core API: build a `Normalizer` with fluent builder methods (ops run in declaration
+order), then call `.apply(&str) -> String`. Presets: `preset::free_text()` (safe
+general cleaning), `preset::search_key()` (aggressive folding for lookup / dedupe
+keys), `preset::neologdn()` (neologdn-compatible pipeline). Optional cargo
+features: `html` (tag stripping + entity decoding) and `mask` (URL / e-mail /
+mention / hashtag / phone masking for corpus cleaning).
+
+Non-goals: romaji ⇔ kana transliteration, morphological analysis, sentence
+splitting, NER-grade PII masking, old-kanji/IVS conversion (see the yosina
+crate), full NFC/NFD (see unicode-normalization).
+
+## Docs
+
+- [README (English)](https://github.com/uiuifree/text-normalizer-jp/blob/main/README.md): op list, presets, feature flags, non-goals
+- [README (日本語)](https://github.com/uiuifree/text-normalizer-jp/blob/main/README.ja.md): Japanese version
+- [API reference](https://docs.rs/text-normalizer-jp): rustdoc for every op
+
+## Example
+
+```rust
+use text_normalizer_jp::preset;
+
+let n = preset::neologdn();
+assert_eq!(n.apply("ＰＲＭＬ　　副　読　本"), "PRML副読本");
+```
