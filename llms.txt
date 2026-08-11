@@ -15,8 +15,8 @@ crate), full NFC/NFD (see unicode-normalization).
 
 ## Docs
 
-- [README (English)](https://github.com/uiuifree/text-normalizer-jp/blob/main/README.md): op list, presets, feature flags, non-goals
-- [README (日本語)](https://github.com/uiuifree/text-normalizer-jp/blob/main/README.ja.md): Japanese version
+- [README (English)](https://github.com/uiuifree/rust-text-normalizer-jp/blob/main/README.md): op list, presets, feature flags, non-goals
+- [README (日本語)](https://github.com/uiuifree/rust-text-normalizer-jp/blob/main/README.ja.md): Japanese version
 - [API reference](https://docs.rs/text-normalizer-jp): rustdoc for every op
 
 ## Example

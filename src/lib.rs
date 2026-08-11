@@ -75,7 +75,7 @@
 //! [`preset::neologdn`] targets neologdn 0.5.6 and passes the upstream test
 //! suite, ported in full. Intentional divergences are listed on the preset and
 //! explained in
-//! [NEOLOGDN_COMPAT.md](https://github.com/uiuifree/text-normalizer-jp/blob/main/NEOLOGDN_COMPAT.md).
+//! [NEOLOGDN_COMPAT.md](https://github.com/uiuifree/rust-text-normalizer-jp/blob/main/NEOLOGDN_COMPAT.md).
 //!
 //! # Non-goals
 //!
