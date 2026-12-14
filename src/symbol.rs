@@ -107,7 +107,12 @@ pub fn wave_dash_unify(input: &str) -> String {
 pub fn tilde_remove(input: &str) -> String {
     input
         .chars()
-        .filter(|c| !matches!(c, '~' | '\u{301C}' | '\u{FF5E}' | '\u{223C}' | '\u{223E}' | '\u{3030}'))
+        .filter(|c| {
+            !matches!(
+                c,
+                '~' | '\u{301C}' | '\u{FF5E}' | '\u{223C}' | '\u{223E}' | '\u{3030}'
+            )
+        })
         .collect()
 }
 
@@ -211,7 +216,7 @@ mod tests {
         assert_eq!(hyphen_unify("03\u{2212}1234"), "03-1234");
         assert_eq!(hyphen_unify("2010\u{2013}2020"), "2010-2020");
         assert_eq!(hyphen_unify("majika\u{2501}"), "majikaー"); // choonpu 形は ー のまま
-        // 半角カナも kana 文脈として扱う(幅統一前に通っても壊れない)
+                                                                // 半角カナも kana 文脈として扱う(幅統一前に通っても壊れない)
         assert_eq!(hyphen_unify("ｽｰﾊﾟｰ"), "ｽーﾊﾟー");
     }
 

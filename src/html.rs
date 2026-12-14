@@ -103,7 +103,12 @@ fn scan_tag(chars: &[char], start: usize) -> Option<Tag> {
             let mut i = start + 4;
             while i + 2 < chars.len() {
                 if chars[i] == '-' && chars[i + 1] == '-' && chars[i + 2] == '>' {
-                    return Some(Tag { name: String::new(), closing: false, end: i + 3, breaks_line: false });
+                    return Some(Tag {
+                        name: String::new(),
+                        closing: false,
+                        end: i + 3,
+                        breaks_line: false,
+                    });
                 }
                 i += 1;
             }
@@ -113,7 +118,12 @@ fn scan_tag(chars: &[char], start: usize) -> Option<Tag> {
         let mut i = start + 2;
         while i < chars.len() {
             if chars[i] == '>' {
-                return Some(Tag { name: String::new(), closing: false, end: i + 1, breaks_line: false });
+                return Some(Tag {
+                    name: String::new(),
+                    closing: false,
+                    end: i + 1,
+                    breaks_line: false,
+                });
             }
             i += 1;
         }
@@ -132,7 +142,10 @@ fn scan_tag(chars: &[char], start: usize) -> Option<Tag> {
     if i == name_start || !chars[name_start].is_ascii_alphabetic() {
         return None;
     }
-    let name: String = chars[name_start..i].iter().collect::<String>().to_ascii_lowercase();
+    let name: String = chars[name_start..i]
+        .iter()
+        .collect::<String>()
+        .to_ascii_lowercase();
     // 属性部: 引用符の中の > は無視して閉じ > を探す
     let mut quote: Option<char> = None;
     while i < chars.len() {
@@ -146,16 +159,29 @@ fn scan_tag(chars: &[char], start: usize) -> Option<Tag> {
             None => match c {
                 '"' | '\'' => quote = Some(c),
                 '>' => {
-                    let breaks_line = matches!(
-                        name.as_str(),
-                        "br" | "hr"
-                    ) || (closing
-                        && matches!(
-                            name.as_str(),
-                            "p" | "div" | "li" | "tr" | "table" | "ul" | "ol"
-                                | "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
-                        ));
-                    return Some(Tag { name, closing, end: i + 1, breaks_line });
+                    let breaks_line = matches!(name.as_str(), "br" | "hr")
+                        || (closing
+                            && matches!(
+                                name.as_str(),
+                                "p" | "div"
+                                    | "li"
+                                    | "tr"
+                                    | "table"
+                                    | "ul"
+                                    | "ol"
+                                    | "h1"
+                                    | "h2"
+                                    | "h3"
+                                    | "h4"
+                                    | "h5"
+                                    | "h6"
+                            ));
+                    return Some(Tag {
+                        name,
+                        closing,
+                        end: i + 1,
+                        breaks_line,
+                    });
                 }
                 '<' => return None, // 閉じる前に別の < → タグとして不成立
                 _ => {}
@@ -265,7 +291,10 @@ mod tests {
     fn strip_tags() {
         assert_eq!(html_strip("<p>本文</p>"), "本文\n");
         assert_eq!(html_strip("1行目<br>2行目"), "1行目\n2行目");
-        assert_eq!(html_strip("<a href=\"https://x.jp/?a=1&b=2\">リンク</a>先"), "リンク先");
+        assert_eq!(
+            html_strip("<a href=\"https://x.jp/?a=1&b=2\">リンク</a>先"),
+            "リンク先"
+        );
         assert_eq!(html_strip("a < b はそのまま"), "a < b はそのまま");
     }
 

@@ -28,10 +28,7 @@ pub fn invisible_remove(input: &str) -> String {
 
 /// ASCII A–Z → a–z. Fullwidth letters are untouched — run width ops first.
 pub fn ascii_lowercase(input: &str) -> String {
-    input
-        .chars()
-        .map(|c| c.to_ascii_lowercase())
-        .collect()
+    input.chars().map(|c| c.to_ascii_lowercase()).collect()
 }
 
 #[cfg(test)]
