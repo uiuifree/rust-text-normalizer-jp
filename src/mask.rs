@@ -13,7 +13,10 @@
 /// Characters that terminate a URL when scanning.
 fn ends_url(c: char) -> bool {
     c.is_whitespace()
-        || matches!(c, '"' | '\'' | '<' | '>' | '」' | '「' | '）' | '（' | '、' | '。' | '，' | '．')
+        || matches!(
+            c,
+            '"' | '\'' | '<' | '>' | '」' | '「' | '）' | '（' | '、' | '。' | '，' | '．'
+        )
         || (!c.is_ascii() && !matches!(c, '」' | '。')) // 非 ASCII は URL に含めない
 }
 
@@ -23,7 +26,9 @@ pub fn url_mask(input: &str, placeholder: Option<&str>) -> String {
     let mut out = String::with_capacity(input.len());
     let mut i = 0;
     while i < chars.len() {
-        if starts_with_ignore_case(&chars, i, "https://") || starts_with_ignore_case(&chars, i, "http://") {
+        if starts_with_ignore_case(&chars, i, "https://")
+            || starts_with_ignore_case(&chars, i, "http://")
+        {
             let mut j = i;
             while j < chars.len() && !ends_url(chars[j]) {
                 j += 1;
@@ -81,11 +86,7 @@ pub fn email_mask(input: &str, placeholder: &str) -> String {
     while i < chars.len() {
         if chars[i] == '@' {
             // ローカル部を out の末尾から遡って取る
-            let local_len = out
-                .chars()
-                .rev()
-                .take_while(|c| is_email_local(*c))
-                .count();
+            let local_len = out.chars().rev().take_while(|c| is_email_local(*c)).count();
             let mut j = i + 1;
             while j < chars.len() && is_email_domain(chars[j]) {
                 j += 1;
@@ -99,7 +100,11 @@ pub fn email_mask(input: &str, placeholder: &str) -> String {
             let valid = local_len > 0
                 && domain.contains('.')
                 && !domain.starts_with('.')
-                && domain.chars().next_back().map(|c| c.is_ascii_alphanumeric()).unwrap_or(false);
+                && domain
+                    .chars()
+                    .next_back()
+                    .map(|c| c.is_ascii_alphanumeric())
+                    .unwrap_or(false);
             if valid {
                 // ローカル部を取り消してプレースホルダに置き換える
                 let keep = out.chars().count() - local_len;
@@ -123,7 +128,8 @@ pub fn mention_remove(input: &str) -> String {
     let mut i = 0;
     while i < chars.len() {
         if chars[i] == '@' {
-            let prev_is_word = i > 0 && (chars[i - 1].is_ascii_alphanumeric() || chars[i - 1] == '_');
+            let prev_is_word =
+                i > 0 && (chars[i - 1].is_ascii_alphanumeric() || chars[i - 1] == '_');
             let mut j = i + 1;
             while j < chars.len() && (chars[j].is_ascii_alphanumeric() || chars[j] == '_') {
                 j += 1;
@@ -151,7 +157,12 @@ pub fn hashtag_remove(input: &str) -> String {
             let mut j = i + 1;
             while j < chars.len() {
                 let c = chars[j];
-                if c.is_whitespace() || matches!(c, '#' | '＃' | '、' | '。' | '，' | '．' | '!' | '?' | '！' | '？') {
+                if c.is_whitespace()
+                    || matches!(
+                        c,
+                        '#' | '＃' | '、' | '。' | '，' | '．' | '!' | '?' | '！' | '？'
+                    )
+                {
                     break;
                 }
                 j += 1;
@@ -238,16 +249,28 @@ mod tests {
 
     #[test]
     fn urls() {
-        assert_eq!(url_mask("参考 https://example.com/a?b=1 です", Some("<URL>")), "参考 <URL> です");
+        assert_eq!(
+            url_mask("参考 https://example.com/a?b=1 です", Some("<URL>")),
+            "参考 <URL> です"
+        );
         assert_eq!(url_remove("前 http://a.jp 後"), "前  後");
         assert_eq!(url_mask("(https://a.jp/x)", Some("<URL>")), "(<URL>)");
-        assert_eq!(url_mask("リンクはhttps://a.jp。次の文", Some("<URL>")), "リンクは<URL>。次の文");
+        assert_eq!(
+            url_mask("リンクはhttps://a.jp。次の文", Some("<URL>")),
+            "リンクは<URL>。次の文"
+        );
     }
 
     #[test]
     fn emails() {
-        assert_eq!(email_mask("連絡は info@example.co.jp まで", "<EMAIL>"), "連絡は <EMAIL> まで");
-        assert_eq!(email_mask("Contact: a.b+c@x-y.jp.", "<EMAIL>"), "Contact: <EMAIL>.");
+        assert_eq!(
+            email_mask("連絡は info@example.co.jp まで", "<EMAIL>"),
+            "連絡は <EMAIL> まで"
+        );
+        assert_eq!(
+            email_mask("Contact: a.b+c@x-y.jp.", "<EMAIL>"),
+            "Contact: <EMAIL>."
+        );
         assert_eq!(email_mask("@mention は残す", "<EMAIL>"), "@mention は残す");
         assert_eq!(email_mask("a@b は残す", "<EMAIL>"), "a@b は残す");
     }
@@ -256,7 +279,10 @@ mod tests {
     fn mentions() {
         assert_eq!(mention_remove("@yamada こんにちは"), " こんにちは");
         assert_eq!(mention_remove("cc @tanaka_88 さん"), "cc  さん");
-        assert_eq!(mention_remove("info@example.com は残る"), "info@example.com は残る");
+        assert_eq!(
+            mention_remove("info@example.com は残る"),
+            "info@example.com は残る"
+        );
     }
 
     #[test]
@@ -268,7 +294,10 @@ mod tests {
 
     #[test]
     fn phones() {
-        assert_eq!(phone_mask("TEL: 03-1234-5678 まで", "<TEL>"), "TEL: <TEL> まで");
+        assert_eq!(
+            phone_mask("TEL: 03-1234-5678 まで", "<TEL>"),
+            "TEL: <TEL> まで"
+        );
         assert_eq!(phone_mask("090-1234-5678", "<TEL>"), "<TEL>");
         assert_eq!(phone_mask("03(1234)5678", "<TEL>"), "<TEL>");
         assert_eq!(phone_mask("0312345678", "<TEL>"), "<TEL>");

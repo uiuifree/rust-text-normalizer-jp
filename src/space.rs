@@ -182,14 +182,20 @@ mod tests {
     fn ja_space_conservative() {
         assert_eq!(ja_space_remove("検索 エンジン", true), "検索エンジン");
         assert_eq!(ja_space_remove("Rust 入門", true), "Rust 入門");
-        assert_eq!(ja_space_remove("Coding the Matrix", true), "Coding the Matrix");
+        assert_eq!(
+            ja_space_remove("Coding the Matrix", true),
+            "Coding the Matrix"
+        );
     }
 
     #[test]
     fn ja_space_aggressive() {
         assert_eq!(ja_space_remove("PRML 副読本", false), "PRML副読本");
         assert_eq!(ja_space_remove("検索 エンジン", false), "検索エンジン");
-        assert_eq!(ja_space_remove("Coding the Matrix", false), "Coding the Matrix");
+        assert_eq!(
+            ja_space_remove("Coding the Matrix", false),
+            "Coding the Matrix"
+        );
         assert_eq!(
             ja_space_remove("南アルプスの 天然水 スパークリング", false),
             "南アルプスの天然水スパークリング"
@@ -198,7 +204,10 @@ mod tests {
 
     #[test]
     fn ja_space_multi_space_run() {
-        assert_eq!(ja_space_remove("副\u{3000}\u{3000}読\u{3000}本", true), "副読本");
+        assert_eq!(
+            ja_space_remove("副\u{3000}\u{3000}読\u{3000}本", true),
+            "副読本"
+        );
     }
 
     #[test]

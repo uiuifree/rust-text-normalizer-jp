@@ -33,7 +33,10 @@ fn test_normalize() {
         "検索エンジン自作入門を買いました!!!"
     );
     assert_eq!(normalize("アルゴリズム C"), "アルゴリズムC");
-    assert_eq!(normalize("　　　ＰＲＭＬ　　副　読　本　　　"), "PRML副読本");
+    assert_eq!(
+        normalize("　　　ＰＲＭＬ　　副　読　本　　　"),
+        "PRML副読本"
+    );
     assert_eq!(normalize("Coding the Matrix"), "Coding the Matrix");
     assert_eq!(
         normalize("南アルプスの　天然水　Ｓｐａｒｋｉｎｇ　Ｌｅｍｏｎ　レモン一絞り"),
@@ -57,7 +60,10 @@ fn test_shorten_repeat() {
         shorten_repeat("うまああああああああああああい", 7, 0),
         "うまあああああああい"
     );
-    assert_eq!(shorten_repeat("かわいいいいいるい", 6, 0), "かわいいいいいるい");
+    assert_eq!(
+        shorten_repeat("かわいいいいいるい", 6, 0),
+        "かわいいいいいるい"
+    );
     assert_eq!(shorten_repeat("オラオラオラオラーッ", 2, 0), "オラオラーッ");
     assert_eq!(shorten_repeat("無駄無駄無駄無駄ァ", 1, 0), "無駄ァ");
     assert_eq!(
@@ -99,10 +105,7 @@ fn test_handling_tilde() {
         "1467〜1487年"
     );
     // tilde='ignore': そのまま
-    assert_eq!(
-        Normalizer::new().apply("1467〜1487年"),
-        "1467〜1487年"
-    );
+    assert_eq!(Normalizer::new().apply("1467〜1487年"), "1467〜1487年");
     // tilde='remove'（既定）
     assert_eq!(normalize("1467〜1487年"), "14671487年");
 }

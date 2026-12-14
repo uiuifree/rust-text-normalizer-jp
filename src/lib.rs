@@ -130,20 +130,26 @@ enum Op {
     SpaceUnify,
     SpaceCollapse,
     NewlineUnify,
-    NewlineCollapse { keep_paragraph: bool },
+    NewlineCollapse {
+        keep_paragraph: bool,
+    },
     TrimLines,
     /// Remove spaces adjacent to Japanese characters.
     /// `keep_latin_boundary: true` removes only between two Japanese chars
     /// (`検索 エンジン` → `検索エンジン`, `Rust 入門` kept).
     /// `false` is the neologdn-compatible behavior: a space is removed when
     /// at least one side is Japanese (`PRML 副読本` → `PRML副読本`).
-    JaSpaceRemove { keep_latin_boundary: bool },
+    JaSpaceRemove {
+        keep_latin_boundary: bool,
+    },
     HyphenUnify,
     WaveDashUnify,
     TildeRemove,
     ProlongedSoundUnify,
     ProlongedSoundCollapse,
-    RepeatSuppress { max: usize },
+    RepeatSuppress {
+        max: usize,
+    },
     DigitCommaRemove,
     KanjiNumeralToArabic,
     InvisibleRemove,
@@ -240,12 +246,16 @@ impl Normalizer {
 
     /// Runs of 3+ newlines → 2 (paragraphs kept). `newline_collapse_all` for runs → 1.
     pub fn newline_collapse(self) -> Self {
-        self.push(Op::NewlineCollapse { keep_paragraph: true })
+        self.push(Op::NewlineCollapse {
+            keep_paragraph: true,
+        })
     }
 
     /// Any run of newlines → a single newline.
     pub fn newline_collapse_all(self) -> Self {
-        self.push(Op::NewlineCollapse { keep_paragraph: false })
+        self.push(Op::NewlineCollapse {
+            keep_paragraph: false,
+        })
     }
 
     /// Strip leading/trailing spaces, tabs and ideographic spaces on every line.
@@ -264,7 +274,9 @@ impl Normalizer {
     /// assert_eq!(n.apply("Rust 入門"), "Rust 入門");
     /// ```
     pub fn ja_space_remove(self) -> Self {
-        self.push(Op::JaSpaceRemove { keep_latin_boundary: true })
+        self.push(Op::JaSpaceRemove {
+            keep_latin_boundary: true,
+        })
     }
 
     /// neologdn-compatible aggressive variant: remove a space when at least one
@@ -279,7 +291,9 @@ impl Normalizer {
     /// assert_eq!(n.apply("Coding the Matrix"), "Coding the Matrix");
     /// ```
     pub fn ja_space_remove_aggressive(self) -> Self {
-        self.push(Op::JaSpaceRemove { keep_latin_boundary: false })
+        self.push(Op::JaSpaceRemove {
+            keep_latin_boundary: false,
+        })
     }
 
     /// Dash-like chars: after kana → `ー`; otherwise hyphen-shaped
@@ -439,9 +453,9 @@ impl Normalizer {
                     space::newline_collapse(&s, *keep_paragraph)
                 }
                 Op::TrimLines => space::trim_lines(&s),
-                Op::JaSpaceRemove { keep_latin_boundary } => {
-                    space::ja_space_remove(&s, *keep_latin_boundary)
-                }
+                Op::JaSpaceRemove {
+                    keep_latin_boundary,
+                } => space::ja_space_remove(&s, *keep_latin_boundary),
                 Op::HyphenUnify => symbol::hyphen_unify(&s),
                 Op::WaveDashUnify => symbol::wave_dash_unify(&s),
                 Op::TildeRemove => symbol::tilde_remove(&s),

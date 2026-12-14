@@ -139,7 +139,10 @@ pub fn digit_comma_remove(input: &str) -> String {
     for (i, &c) in chars.iter().enumerate() {
         if matches!(c, ',' | '，') {
             let prev_digit = i > 0 && chars[i - 1].is_ascii_digit();
-            let next_digit = chars.get(i + 1).map(|n| n.is_ascii_digit()).unwrap_or(false);
+            let next_digit = chars
+                .get(i + 1)
+                .map(|n| n.is_ascii_digit())
+                .unwrap_or(false);
             if prev_digit && next_digit {
                 continue;
             }
@@ -181,7 +184,10 @@ mod tests {
 
     #[test]
     fn mixed_text() {
-        assert_eq!(kanji_numeral_to_arabic("第三章の十五ページ"), "第3章の15ページ");
+        assert_eq!(
+            kanji_numeral_to_arabic("第三章の十五ページ"),
+            "第3章の15ページ"
+        );
         assert_eq!(kanji_numeral_to_arabic("漢字なし"), "漢字なし");
     }
 
